@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: api-peliculas-fastapi
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: SECRET_KEY
+        generateValue: true
+      - key: USER_EMAIL
+        sync: false
+      - key: USER_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+
+  # Frontend estático. Antes de desplegarlo, edita frontend/config.js con la URL de la API.
+  - type: web
+    name: cartelera-frontend
+    runtime: static
+    staticPublishPath: ./frontend
