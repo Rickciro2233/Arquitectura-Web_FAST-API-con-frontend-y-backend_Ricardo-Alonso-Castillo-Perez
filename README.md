@@ -4,7 +4,6 @@
 main.py, user_jwt.py, models/, bd/   Backend (FastAPI)
 requirements.txt                     Dependencias
 frontend/                            Interfaz web (index.html, style.css, app.js, config.js)
-reporte/                             Scripts para capturas y PDF
 render.yaml                          Despliegue en Render
 ```
 
